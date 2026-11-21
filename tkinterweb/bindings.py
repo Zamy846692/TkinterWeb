@@ -645,7 +645,7 @@ It is likely that not all dependencies are installed. Make sure Cairo is install
 
         # By default Tkhtml won't display plain text
         if "<" not in html and ">" not in html:
-            html = f"<html><body><div>{html}</div></body></html>"
+            html = f"<div>{html}</div>"
         elif "<html>" not in html and "</html>" not in html:
             # Otherwise, document.write can be buggy
             html = f"<html>{html}</html>"
