@@ -824,7 +824,7 @@ def download(url, data="", method="GET", decode=None, insecure=False, cafile=Non
         url = urlunparse(parsed._replace(query=""))
 
     url = quote(url, safe=URL_SAFE_CHARS)
-    if data and (method == "POST"):
+    if data and method == "POST":
         req = Request(url, data, headers=dict(headers))
     else:
         req = Request(url, headers=dict(headers))

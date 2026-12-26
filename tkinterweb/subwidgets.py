@@ -21,7 +21,7 @@ combobox_loaded = False
 def load_combobox(master, force=False):
     "Load combobox.tcl"
     global combobox_loaded
-    if not (combobox_loaded) or force:
+    if not combobox_loaded or force:
         master.tk.call("lappend", "auto_path", ROOT_DIR)
         master.tk.call("package", "require", "combobox")
         combobox_loaded = True
