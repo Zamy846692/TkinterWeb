@@ -1199,7 +1199,7 @@ class HtmlFrame(Frame):
 
         if self.unshrink:
             if event.x and self._prev_configure != (event.width, event.x):
-                # if not self._html.using_tkhtml30:
+                # if self._html.using_tcl9:
                 #    self._html.configure(textwrap=False)
                 #    self.after(10, lambda: self._html.configure(textwrap=True))
                 self.after_idle(lambda: self._html.configure(
@@ -1579,7 +1579,7 @@ class HtmlLabel(HtmlFrame):
 
         if text: self.load_html(text)
         # I'd like to just make this an else statement to prevent the widget from being a massive white screen when text=""
-        elif self.unshrink or (not self._html.using_tkhtml30 and not self._html.cget("textwrap")):
+        elif self.unshrink or (self._html.using_tcl9 and not self._html.cget("textwrap")):
             # A fellow in issue 145 mentioned layout issues when this was used
             # I can't seem to reproduce it though...?
             self.load_html("<body></body>", _relayout=False)

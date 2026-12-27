@@ -56,7 +56,9 @@ class TkinterWeb(tk.Widget):
         textwrap = kwargs.get("textwrap")
 
         # Set the textwrap value if needed
-        if self.using_tkhtml30:
+        if self.using_tcl9:
+            kwargs["textwrap"] = not(shrink)
+        elif textwrap == "auto":
             if self.default_style:
                 # For Tkhtml 3.0, we do our best by applying CSS to block word wrapping
                 if textwrap == "auto" and shrink:
@@ -65,8 +67,6 @@ class TkinterWeb(tk.Widget):
                     self.default_style += utilities.TEXTWRAP_STYLE
             # Version 3.0 doesn't support textwrap
             kwargs.pop("textwrap", None)
-        elif textwrap == "auto":
-            kwargs["textwrap"] = not(shrink)
 
         # Set the default style if needed
         if not kwargs.get("defaultstyle", "") and self.default_style:
@@ -354,6 +354,13 @@ It is likely that not all dependencies are installed. Make sure Cairo is install
 
         self.tkhtml_version = float(loaded_version)
         self.using_tkhtml30 = float(loaded_version) == 3
+
+        self.using_tcl9 = False
+        if not self.using_tkhtml30:
+            for entry in self.master.tk.splitlist(self.master.tk.eval("info loaded")):
+                path, pkg = self.master.tk.splitlist(entry)
+                if pkg == "Tkhtml":
+                    self.using_tcl9 = "TclTk9" in path
 
     # --- Extensions ----------------------------------------------------------
 
@@ -1150,7 +1157,7 @@ It is likely that not all dependencies are installed. Make sure Cairo is install
             data = "".join(c for c in data if c <= "\uFFFF")
 
             # I moved these workarounds to Tkhtml in version 3.1
-            if self.using_tkhtml30:
+            if not self.using_tcl9:
                 data = sub(
                     "font-family:[^;']*(;)?",
                     self._remove_noto_emoji,
